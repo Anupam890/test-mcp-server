@@ -1,0 +1,6 @@
+node_modules
+.next
+.snowflake
+.env
+snowflake.log
+*.log

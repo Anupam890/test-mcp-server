@@ -1,0 +1,32 @@
+[
+  {
+    "id": "snowflake-cortex",
+    "name": "Snowflake Cortex AI",
+    "transport": "stdio",
+    "command": "npx",
+    "args": ["-y", "tsx", "mcp-server/src/index.ts"],
+    "env": {
+      "MCP_SERVER": "snowflake"
+    },
+    "enabled": true
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "transport": "stdio",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-github"],
+    "env": {},
+    "enabled": true
+  },
+  {
+    "id": "databricks",
+    "name": "Databricks",
+    "transport": "stdio",
+    "command": "npx",
+    "args": ["-y", "@squadbase/mcp-databricks"],
+    "env": {},
+    "enabled": true
+  }
+]
+
