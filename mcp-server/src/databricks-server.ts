@@ -133,9 +133,9 @@ export function createDatabricksServer(): McpServer {
           return { content: [{ type: "text", text: `Error: ${errMsg}` }], isError: true };
         }
 
-        const result = data.result as Record<string, unknown>;
+        const result = data.result as Record<string, any>;
         const columns = (result?.column_information?.columns as Array<Record<string, string>>)?.map((c) => c.name) || [];
-        const rows = result?.data_array || [];
+        const rows = (result?.data_array as unknown[][]) || [];
         const formatted = rows.map((row: unknown[]) => {
           const obj: Record<string, unknown> = {};
           columns.forEach((col, i) => { obj[col] = row[i]; });
